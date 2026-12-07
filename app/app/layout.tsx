@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ExploraPromo | Ofertas de hardware",
-  description: "Explore ofertas fictícias de hardware e filtre por categoria.",
+  title: "ExploraPromo | Radar Tech",
+  description: "Explore ofertas de tecnologia, acompanhe preços e ative alertas.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

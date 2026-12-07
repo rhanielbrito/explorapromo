@@ -4,12 +4,19 @@ export default function Home() {
   return (
     <>
       <header className="site-header">
-        <div className="feed-width brand">Explora<span>Promo</span></div>
+        <div className="feed-width header-content">
+          <div className="brand"><span className="brand-mark">⌁</span>Explora<span>Promo</span></div>
+          <nav className="header-nav" aria-label="Navegação principal">
+            <a href="#feed">Explorar</a>
+            <a href="#alerts">Alertas</a>
+          </nav>
+        </div>
       </header>
-      <main className="feed-width">
+      <main className="feed-width" id="feed">
         <div className="intro">
-          <h1>Ofertas de hardware</h1>
-          <p>Explore componentes para o seu próximo upgrade. As ofertas, imagens e links são ilustrativos.</p>
+          <p className="eyebrow"><span /> INTELLIGENCE FOR YOUR SETUP</p>
+          <h1>O melhor da <em>Tech</em>,<br /> no seu radar.</h1>
+          <p>Descubra equipamentos, periféricos e upgrades selecionados. Ative alertas e acompanhe o histórico de cada preço.</p>
         </div>
         <OfferFeed />
       </main>

@@ -96,7 +96,7 @@ export default function OfferFeed() {
   const search = normalizeSearch(query);
 
   return (
-    <section aria-label="Feed de ofertas">
+    <section aria-label="Feed de ofertas" id="alerts">
       <div className="filters">
         <label>
           Buscar por nome

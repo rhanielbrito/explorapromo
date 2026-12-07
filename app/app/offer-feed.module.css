@@ -70,6 +70,11 @@
   margin-top: 0.3rem;
 }
 
+.source {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
 .prices {
   display: flex;
   flex-wrap: wrap;
@@ -83,6 +88,34 @@
   color: var(--accent);
   font-size: 1.35rem;
 }
+
+.priceActions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.actionButton,
+.alertActive {
+  min-height: 2.2rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #3b4859;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actionButton:hover { border-color: var(--cyan); color: var(--cyan); }
+.alertActive { border-color: #54734f; background: #1c3022; color: var(--accent); }
+.history { flex-basis: 100%; display: grid; gap: 0.55rem; padding: 0.8rem; border: 1px solid #364656; border-radius: 0.55rem; background: #131b25; font-size: 0.8rem; }
+.history div { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.history small { color: #718096; }
+.currentPrice { color: var(--accent); }
 
 .offerLink,
 .clear,

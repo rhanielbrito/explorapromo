@@ -1,3 +1,8 @@
+export type PricePoint = {
+  date: string;
+  price: number;
+};
+
 export type Offer = {
   id: string;
   name: string;
@@ -11,18 +16,20 @@ export type Offer = {
   description?: string;
   link: string;
   createdAt: string;
+  source: "Amazon · manual" | "Mercado Livre · manual";
+  priceHistory: PricePoint[];
 };
 
 const productImages = {
-  gpu: ["Placa de vídeo preta com duas ventoinhas", "4 / 3"],
-  cpu: ["Processador de desktop com superfície metálica", "1 / 1"],
-  nvme: ["Unidade SSD no formato de placa M.2", "5 / 4"],
-  ram: ["Dois módulos de memória para desktop", "5 / 4"],
-  sata: ["Unidade SSD preta de 2,5 polegadas", "1 / 1"],
-  keyboard: ["Teclado mecânico preto visto em perspectiva", "4 / 3"],
-  psu: ["Fonte de alimentação preta para computador", "1 / 1"],
-  board: ["Placa-mãe escura com slots e dissipadores", "4 / 5"],
-  headset: ["Headset preto com arco e almofadas acolchoadas", "4 / 5"],
+  gpu: ["Placa de vídeo Palit RTX 4060 preta com duas ventoinhas", "4 / 3", "https://media.pichau.com.br/media/catalog/product/cache/2f958555330323e505eba7ce930bdf27/n/e/ne64060s19p1-1070l3.jpg"],
+  cpu: ["Caixa do processador AMD Ryzen 5 5600", "1 / 1", "https://m.media-amazon.com/images/I/31m1EyxHcdL._SL500_.jpg"],
+  nvme: ["SSD Kingston NV2 1 TB no formato M.2", "5 / 4", "https://cdn.pacifiko.com/image/cache/catalog/p/NTE2OGNlMm-500x500.jpg"],
+  ram: ["Memória Kingston FURY Beast DDR4", "5 / 4", "https://media.kingston.com/kingston/product/FURY_Beast_Black_DDR4_2-zm-lg.jpg"],
+  sata: ["SSD WD Blue SA510 SATA de 2,5 polegadas", "1 / 1", "https://shop.sandisk.com/content/dam/store/en-us/assets/products/internal-storage/wd-blue-sa510-sata-2-5-ssd/gallery/wd-blue-sa510-sata-ssd-250GB-front.png.thumb.1280.1280.png"],
+  keyboard: ["Teclado mecânico Logitech G413 SE preto", "4 / 3", "https://resource.logitechg.com/w_544%2Ch_466%2Car_7%3A6%2Cc_pad%2Cq_auto%2Cf_auto%2Cdpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g413-se/g413-se-gallery-4-new.png"],
+  psu: ["Fonte de alimentação Gamepower 500 W", "1 / 1", "https://gamepowerpc.com/media/152/UrkMXPbxfNYCtCtBANinNVu3Wb6DSNrOj2Mlc734.png"],
+  board: ["Placa-mãe MSI B550-A PRO", "4 / 5", "https://assets.umart.com.au/newsite/images/202008/source_img/56364_G_1596703813389.jpg"],
+  headset: ["Headset gamer Razer BlackShark preto", "4 / 5", "https://i5.walmartimages.com/asr/f29685b6-195d-438c-bc8a-6fed7c9a22fd.552975fda4dbda306f52ae05827171d3.png"],
 } as const;
 
 type OfferListing = Pick<Offer, "id" | "name" | "category" | "store" | "originalPrice" | "price" | "description"> & {
@@ -287,13 +294,23 @@ const listings: OfferListing[] = [
 ];
 
 export const offers: Offer[] = listings.map(({ image, ...listing }, index) => {
-  const [imageAlt, imageRatio] = productImages[image];
+  const [imageAlt, imageRatio, imageUrl] = productImages[image];
+  const currentDate = new Date(Date.UTC(2026, 11, 7 - index));
+  const source = index % 2 === 0 ? "Mercado Livre · manual" : "Amazon · manual";
+  const history = [
+    { date: "2026-11-07", price: listing.originalPrice },
+    { date: "2026-11-21", price: Math.round(listing.originalPrice * 0.92 * 100) / 100 },
+    { date: "2026-12-01", price: Math.round(listing.price * 1.08 * 100) / 100 },
+    { date: currentDate.toISOString().slice(0, 10), price: listing.price },
+  ];
   return {
     ...listing,
-    imageUrl: `/offers/${image}.webp`,
+    imageUrl,
     imageAlt,
     imageRatio,
     link: `https://example.com/ofertas/${listing.id}`,
-    createdAt: new Date(Date.UTC(2026, 11, 7 - index)).toISOString(),
+    createdAt: currentDate.toISOString(),
+    source,
+    priceHistory: history,
   };
 });

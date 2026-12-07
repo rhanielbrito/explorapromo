@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Offer } from "../data/offers";
 import styles from "./offer-feed.module.css";
+import PriceActions from "./price-actions";
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -16,12 +17,13 @@ export default function OfferCard({ offer }: { offer: Offer }) {
       <div className={styles.details}>
         <p className={styles.category}>{offer.category}</p>
         <h2>{offer.name}</h2>
-        <p className={styles.store}>{offer.store}</p>
+        <p className={styles.store}>{offer.store} · <span className={styles.source}>{offer.source}</span></p>
         {offer.description && <p className={styles.description}>{offer.description}</p>}
         <div className={styles.prices}>
           <del>{currency.format(offer.originalPrice)}</del>
           <strong>{currency.format(offer.price)}</strong>
         </div>
+        <PriceActions offer={offer} />
         <a
           className={styles.offerLink}
           href={offer.link}
