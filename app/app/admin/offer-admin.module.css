@@ -1,0 +1,124 @@
+.workspace {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.panel h2 {
+  font-size: 1.3rem;
+  font-weight: 750;
+}
+
+.panel label {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.panel input,
+.panel button {
+  min-height: 3rem;
+  border: 1px solid #657285;
+  border-radius: 0.6rem;
+  background: #10141b;
+  padding: 0.6rem 0.85rem;
+}
+
+.panel input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.panel button {
+  cursor: pointer;
+}
+
+.panel .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #10141b;
+  font-weight: 700;
+}
+
+.priceFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.actions,
+.offerHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.offerHeading {
+  justify-content: space-between;
+}
+
+.offerHeading h3 {
+  font-weight: 700;
+}
+
+.offerHeading span {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.offerHeading .active {
+  color: var(--accent);
+}
+
+.list li {
+  display: grid;
+  gap: 0.45rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.list p,
+.list del,
+.feedback {
+  color: var(--muted);
+}
+
+.list strong {
+  color: #f0f4f9;
+}
+
+.feedback {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #10141b;
+}
+
+.feedback p:not(:empty) {
+  padding-block: 0.5rem;
+}
+
+.feedback [role="alert"] {
+  color: #ffb6a8;
+}
+
+@media (min-width: 46rem) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
