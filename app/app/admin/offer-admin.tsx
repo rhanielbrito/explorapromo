@@ -1,21 +1,19 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { offers } from "../../data/offers";
+import { offers, type Offer } from "../../data/offers";
 import styles from "./offer-admin.module.css";
 
-type AdminOffer = (typeof offers)[number] & {
-  link: string;
+type AdminOffer = Pick<Offer, "id" | "name" | "category" | "store" | "originalPrice" | "price" | "link"> & {
   active: boolean;
 };
 
 const storageKey = "explorapromo:admin-offers:v1";
 const changeEvent = "explorapromo:admin-offers-changed";
-const initialOffers: AdminOffer[] = offers.map((offer) => ({
-  ...offer,
-  link: `https://example.com/ofertas/${offer.id}`,
-  active: true,
-}));
+const initialOffers: AdminOffer[] = offers.map(
+  ({ id, name, category, store, originalPrice, price, link }) =>
+    ({ id, name, category, store, originalPrice, price, link, active: true }),
+);
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
 function subscribe(onChange: () => void) {

@@ -1,34 +1,99 @@
 "use client";
 
-import { useState } from "react";
-import { offers } from "../data/offers";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { categories, getOfferPage, loadOfferPage, normalizeSearch, type OfferFilters } from "../data/offer-pages";
+import styles from "./offer-feed.module.css";
+import OfferGrid from "./offer-grid";
 
-const currency = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-});
+function LoadingSkeleton() {
+  return (
+    <div className={styles.skeletons} aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((index) => <div className={styles.skeleton} key={index} />)}
+    </div>
+  );
+}
 
-const categories = [...new Set(offers.map((offer) => offer.category))]
-  .sort((first, second) => first.localeCompare(second, "pt-BR"));
+function OfferResults({ search, category }: OfferFilters) {
+  const [results, setResults] = useState(() => getOfferPage({ search, category }));
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const request = useRef<AbortController | null>(null);
+  const loadedOffset = useRef(0);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const { total, items, nextOffset } = results;
 
-function normalize(text: string) {
-  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const loadMore = useCallback(async () => {
+    if (nextOffset === null || nextOffset <= loadedOffset.current || request.current) return;
+
+    const controller = new AbortController();
+    request.current = controller;
+    setStatus("loading");
+
+    try {
+      const page = await loadOfferPage({ search, category }, nextOffset, controller.signal);
+      if (controller.signal.aborted) return;
+
+      loadedOffset.current = nextOffset;
+      setResults((current) => {
+        const existing = new Set(current.items.map(({ id }) => id));
+        return { ...page, items: [...current.items, ...page.items.filter(({ id }) => !existing.has(id))] };
+      });
+      setStatus("idle");
+    } catch {
+      if (!controller.signal.aborted) setStatus("error");
+    } finally {
+      if (request.current === controller) request.current = null;
+    }
+  }, [search, category, nextOffset]);
+
+  useEffect(() => () => request.current?.abort(), []);
+
+  useEffect(() => {
+    const target = sentinel.current;
+    if (!target || status !== "idle" || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void loadMore();
+    }, { rootMargin: "320px 0px" });
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [status, loadMore]);
+
+  return (
+    <>
+      <p className="result-count" role="status">
+        {total === 1 ? "1 oferta encontrada" : `${total} ofertas encontradas`}
+      </p>
+      {total === 0 ? (
+        <div className="empty-state">
+          <p>Nenhuma oferta corresponde à busca e à categoria selecionada.</p>
+        </div>
+      ) : (
+        <>
+          <OfferGrid items={items} />
+          {status === "loading" && <LoadingSkeleton />}
+          <div className={styles.pagination} ref={nextOffset === null ? undefined : sentinel}>
+            {status === "error" && <p role="alert">Não foi possível carregar mais ofertas.</p>}
+            <p role="status">
+              {status === "loading" && "Carregando mais ofertas…"}
+              {nextOffset === null && "Você viu todas as ofertas."}
+            </p>
+            {nextOffset !== null && (
+              <button type="button" disabled={status === "loading"} onClick={loadMore}>
+                {status === "error" ? "Tentar novamente" : "Carregar mais ofertas"}
+              </button>
+            )}
+          </div>
+        </>
+      )}
+    </>
+  );
 }
 
 export default function OfferFeed() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
-  const search = normalize(query.trim());
-  const results = offers.filter(
-    (offer) =>
-      (!category || offer.category === category) &&
-      normalize(offer.name).includes(search),
-  );
-
-  function clearFilters() {
-    setQuery("");
-    setCategory("");
-  }
+  const search = normalizeSearch(query);
 
   return (
     <section aria-label="Feed de ofertas">
@@ -49,39 +114,14 @@ export default function OfferFeed() {
             {categories.map((name) => <option key={name}>{name}</option>)}
           </select>
         </label>
+        {(query || category) && (
+          <button className={styles.clear} type="button" onClick={() => { setQuery(""); setCategory(""); }}>
+            Limpar filtros
+          </button>
+        )}
       </div>
 
-      <p className="result-count" role="status">
-        {results.length === 1 ? "1 oferta encontrada" : `${results.length} ofertas encontradas`}
-      </p>
-
-      {results.length > 0 ? (
-        <ul className="offer-grid" role="list">
-          {results.map((offer) => (
-            <li key={offer.id} className="offer-card">
-              <div className="offer-meta">
-                <span>{offer.category}</span>
-                <span className="discount">
-                  −{Math.round((1 - offer.price / offer.originalPrice) * 100)}%
-                </span>
-              </div>
-              <h2>{offer.name}</h2>
-              <p className="store">{offer.store}</p>
-              <div className="prices">
-                <del>{currency.format(offer.originalPrice)}</del>
-                <strong>{currency.format(offer.price)}</strong>
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="empty-state">
-          <p>Nenhuma oferta corresponde à busca e à categoria selecionada.</p>
-          {(query || category) && (
-            <button type="button" onClick={clearFilters}>Limpar filtros</button>
-          )}
-        </div>
-      )}
+      <OfferResults key={JSON.stringify([search, category])} search={search} category={category} />
     </section>
   );
 }
