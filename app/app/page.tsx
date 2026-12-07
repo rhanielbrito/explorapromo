@@ -1,4 +1,5 @@
 import OfferFeed from "./offer-feed";
+import PcProfileSelector from "./pc-profile-selector";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
           <h1>O melhor da <em>Tech</em>,<br /> no seu radar.</h1>
           <p>Descubra equipamentos, periféricos e upgrades selecionados. Ative alertas e acompanhe o histórico de cada preço.</p>
         </div>
+        <PcProfileSelector />
         <OfferFeed />
       </main>
     </>
