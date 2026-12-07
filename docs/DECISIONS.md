@@ -24,3 +24,8 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - A troca de perfil preserva orçamento definido manualmente; caso contrário, aplica apenas o orçamento DEMO sugerido pelo perfil. `Todos` remove a sugestão.
 - O orçamento é uma preferência de conjunto e não filtra ofertas individuais nem ativa ranking, compatibilidade ou recomendações nesta fase.
 - A seleção usa controles acessíveis e rolagem horizontal em telas estreitas; o feed existente permanece fora do estado de personalização.
+
+## Decisão de publicação estática
+
+- O deploy do Cloudflare é executado na raiz do repositório e usa o `wrangler.jsonc` raiz, apontando para `app/out`.
+- O build deve ser executado antes do deploy com `cd app && npm ci && npm run build`; o Wrangler não gera a saída do Next.js sozinho.

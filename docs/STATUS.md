@@ -20,3 +20,5 @@ Validação da Fase 1:
 - Não há script de testes automatizados no `package.json`; teste visual manual em navegador ainda pendente.
 
 Próxima ação: executar teste visual local em desktop/mobile quando o ambiente permitir e resolver a validação do build; depois revisar os critérios pendentes da Fase 1. Não afirmar integração, ranking real ou compatibilidade antes de validação.
+
+Correção de publicação: adicionado `wrangler.jsonc` na raiz para que `npx wrangler deploy` encontre a saída estática em `app/out`. O ambiente de deploy deve executar `cd app && npm ci && npm run build` antes do comando Wrangler.
