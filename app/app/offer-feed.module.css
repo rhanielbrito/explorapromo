@@ -85,11 +85,36 @@
   gap: 1rem;
   max-width: 52rem;
   margin: 2rem auto 2.4rem;
-  padding: 1.4rem 1.5rem 1.5rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: rgba(25, 31, 41, 0.72);
   justify-items: center;
+}
+
+.filterIntro {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  text-align: left;
+}
+
+.filterIntro strong { font-size: 1.05rem; }
+.filterIntro span { color: var(--muted); font-size: 0.82rem; }
+
+.choiceField,
+.budgetField {
+  display: grid;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.fieldLabel {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .computerFilters label {
@@ -105,40 +130,64 @@
 }
 
 .purposeGroup {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
+  width: 100%;
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 700;
 }
 
-.purposeGroup span {
+.purposeGroup .fieldLabel {
   margin-right: 0.25rem;
 }
 
 .purposeGroup button {
-  padding: 0.2rem 0.35rem;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: transparent;
+  min-height: 2.65rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #526173;
+  border-radius: 0.7rem;
+  background: #151c26;
   color: var(--muted);
   cursor: pointer;
   font: inherit;
+  font-weight: 750;
 }
 
 .purposeGroup button:hover,
 .purposeGroup button.choiceActive {
-  border-bottom-color: var(--accent);
+  border-color: var(--accent);
+  background: #203323;
   color: var(--accent);
 }
 
 .priceControl {
+  width: 100%;
   justify-items: center;
   color: var(--text);
   text-align: center;
+}
+
+.priceInput {
+  display: flex;
+  align-items: center;
+  width: min(100%, 15rem);
+  min-height: 2.8rem;
+  padding-inline: 0.8rem;
+  border: 1px solid #657285;
+  border-radius: 0.65rem;
+  background: #151c26;
+  color: var(--muted);
+}
+
+.priceInput input {
+  min-height: 2.65rem !important;
+  padding: 0.55rem 0.4rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: right;
 }
 
 .priceControl input {
@@ -177,10 +226,53 @@
 }
 
 .choiceGroup button { flex: 1 1 8rem; font-size: 1rem; }
-.choiceGroup { width: min(100%, 28rem); }
-.choiceGroup button { border-radius: 999px; }
+.choiceGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 0.7rem;
+}
+
+.choiceGroup button {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, #1c2632, #151c26);
+  font-size: 1rem;
+}
+
+.choiceGroup button:hover {
+  border-color: var(--cyan);
+  color: #f0f4f9;
+}
+
+.choiceGroup button.choiceActive {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #29482d, #203323);
+  box-shadow: 0 0 0 2px rgba(168, 237, 139, 0.1), 0 8px 20px rgba(0, 0, 0, 0.16);
+}
 .choiceActive { border-color: var(--accent) !important; background: #203323 !important; color: var(--accent) !important; }
-.budgetShortcuts button { color: var(--muted); font-size: 0.78rem; }
+.budgetShortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 0.6rem;
+}
+
+.budgetShortcuts button {
+  min-height: 2.65rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.budgetShortcuts button:hover {
+  border-color: var(--cyan);
+  color: #f0f4f9;
+}
 
 .filterActions {
   display: flex;
@@ -205,14 +297,60 @@
   text-transform: uppercase;
 }
 
+.searchButton::after {
+  content: "↗";
+  margin-left: 0.35rem;
+  font-size: 1rem;
+}
+
 .searchButton:hover {
   background: #c4f7ad;
 }
 
+.resultsHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 2rem 0.8rem;
+}
+
+.resultsHeader span {
+  color: var(--cyan);
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.resultsHeader h2 {
+  margin-top: 0.25rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.resultsHeader p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 @media (min-width: 42rem) {
-  .computerFilters { grid-template-columns: 1fr 1fr; align-items: end; }
-  .choiceGroup,
-  .budgetShortcuts { grid-column: 1 / -1; }
+  .computerFilters { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
+  .filterIntro,
+  .choiceField,
+  .budgetField,
+  .filterActions { grid-column: 1 / -1; }
+  .purposeGroup { align-self: end; }
+}
+
+@media (max-width: 42rem) {
+  .resultsHeader { align-items: start; flex-direction: column; }
+}
+
+@media (max-width: 36rem) {
+  .purposeGroup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .purposeGroup .fieldLabel { grid-column: 1 / -1; }
+  .budgetShortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .details {

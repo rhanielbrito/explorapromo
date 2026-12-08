@@ -49,3 +49,11 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - O bloco “Personalize sua exploração” foi removido da página inicial para manter o feed de ofertas direto.
 - A rota `/encontrar-pc` concentra a jornada visual de descoberta: tipo de PC, finalidade, preço máximo, Favoritos e feed de computadores DEMO.
 - Os filtros ficam agrupados em um painel único e o botão “Buscar promoções” conduz o usuário aos resultados filtrados.
+- A tela mantém a pergunta principal e usa uma hierarquia visual com guia rápido, painel de filtros, CTA e cabeçalho de resultados; os dados continuam explicitamente DEMO.
+- Os controles de Encontrar PC usam grupos segmentados e grades de largura uniforme para facilitar leitura, toque e comparação visual.
+- “Buscar promoções” aplica a seleção à lista interna e leva o usuário aos resultados; não abre busca externa nem importa resultados sem fonte autorizada.
+
+## Escopo comercial inicial — 08/12/2026
+- Adiar a busca externa em tempo real.
+- Priorizar uma lista interna de promoções captadas aproximadamente de hora em hora em marketplaces parceiros, usando somente APIs, feeds ou métodos autorizados.
+- Cada oferta deverá manter origem, loja, preço, disponibilidade e horário da última verificação; até a integração autorizada, os dados permanecem DEMO.

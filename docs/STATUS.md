@@ -55,6 +55,10 @@ Ajuste visual posterior:
 - Removido o bloco “Personalize sua exploração” da página inicial.
 - `/encontrar-pc` reorganizado no formato da referência enviada: pergunta central, Notebook/Desktop, finalidade, preço máximo, link de Favoritos e cards filtráveis.
 - Filtros agrupados em painel único e adicionado o botão “Buscar promoções”, com rolagem acessível aos resultados.
+- A tela recebeu refinamento visual moderno: hero com pergunta preservada, painel de filtros por formato/finalidade/orçamento e cabeçalho de resultados.
+- Botões de formato, finalidade e orçamento foram alinhados em grupos consistentes, com estados ativo, hover e foco mais claros.
+- O botão “Buscar promoções” permanece dentro da experiência interna, aplicando os filtros e levando aos resultados; a lista ainda é DEMO até a integração autorizada.
+- Direção definida: adiar a busca externa em tempo real e priorizar uma lista interna de promoções atualizada aproximadamente a cada hora em marketplaces parceiros autorizados.
 - TypeScript e lint passaram após o ajuste; build e teste visual ainda precisam ser executados nesta sessão.
 
 Validação desta entrega:
