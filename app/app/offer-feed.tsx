@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { categories, getOfferPage, loadOfferPage, normalizeSearch, type OfferFilters } from "../data/offer-pages";
 import styles from "./offer-feed.module.css";
 import OfferGrid from "./offer-grid";
+import PriceAlertSummary from "./price-alert-summary";
 
 function LoadingSkeleton() {
   return (
@@ -97,6 +98,10 @@ export default function OfferFeed() {
 
   return (
     <section aria-label="Feed de ofertas" id="alerts">
+      <p className={styles.demoNotice} role="note">
+        Demonstração: os itens, preços, lojas e históricos exibidos neste feed são dados DEMO e não representam ofertas disponíveis ou preços de mercado.
+      </p>
+      <PriceAlertSummary />
       <div className="filters">
         <label>
           Buscar por nome

@@ -5,6 +5,7 @@ import {
   defaultPcPreferences,
   getPcProfile,
   loadPcPreferences,
+  MIN_PC_BUDGET_CENTS,
   pcProfiles,
   savePcPreferences,
   type PcPreferences,
@@ -14,6 +15,12 @@ import {
 import styles from "./pc-profile-selector.module.css";
 
 const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const purposeLabels: Record<Purpose, string> = {
+  gaming: "jogos",
+  office: "escritório / estudos",
+  productivity: "produtividade",
+  unspecified: "finalidade não definida",
+};
 
 export default function PcProfileSelector() {
   const [preferences, setPreferences] = useState<PcPreferences>(defaultPcPreferences);
@@ -57,7 +64,7 @@ export default function PcProfileSelector() {
       return;
     }
     const reais = Number(value);
-    if (!Number.isFinite(reais) || reais < 0) return;
+    if (!Number.isFinite(reais) || reais * 100 < MIN_PC_BUDGET_CENTS) return;
     setPreferences((current) => ({
       ...current,
       budgetCents: Math.round(reais * 100),
@@ -74,7 +81,7 @@ export default function PcProfileSelector() {
       <div className={styles.summary}>
         <div>
           <h2 id="pc-profile-heading">Personalize sua exploração</h2>
-          <p>{selectedProfile.name} · {preferences.purpose === "unspecified" ? "finalidade não definida" : "preferência salva"}</p>
+          <p>{selectedProfile.name} · {purposeLabels[preferences.purpose]}</p>
         </div>
         <button className={styles.toggle} type="button" onClick={() => setExpanded((current) => !current)} aria-expanded={expanded} aria-controls="pc-profile-controls">
           {expanded ? "Recolher" : "Expandir"}
@@ -121,13 +128,14 @@ export default function PcProfileSelector() {
                   min="1000"
                   step="100"
                   inputMode="decimal"
+                  aria-describedby="pc-budget-meta"
                   value={preferences.budgetCents === null ? "" : preferences.budgetCents / 100}
                   placeholder="Sem limite definido"
                   onChange={(event) => setManualBudget(event.target.value)}
                 />
                 {preferences.budgetCents !== null && <button className={styles.clearBudget} type="button" onClick={() => setManualBudget("")}>Remover</button>}
               </span>
-              <span className={styles.budgetMeta}>
+              <span className={styles.budgetMeta} id="pc-budget-meta">
                 {preferences.budgetSource === "suggested" ? `Sugestão DEMO: ${currency.format(preferences.budgetCents ?? 0)}` : "CPU, GPU, placa-mãe, RAM, armazenamento, fonte, gabinete e cooler quando necessário; sem periféricos, sistema e frete."}
               </span>
             </label>

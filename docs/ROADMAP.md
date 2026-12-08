@@ -28,5 +28,15 @@ Fases 5–7 podem ter protótipos independentes, mas não publicar scoring ou co
 - [ ] Verificar lint, testes existentes/novos quando viáveis e build; lint e TypeScript passaram, build bloqueado pelo ambiente/Next.
 - [x] Diff revisado; nenhuma credencial ou informação comercial reservada; sem merge/push/deploy automático.
 
+## MVP simplificado — Encontrar PC
+- [x] Feed geral preservado com busca, filtros, paginação/infinite scroll, masonry e cards.
+- [x] `/encontrar-pc` para notebooks e desktops completos com filtros reativos de tipo, finalidade e orçamento.
+- [x] Atalhos de orçamento e limpeza de filtros sem exigir finalidade ou preço.
+- [x] Favoritos locais em `/favoritos`, com sincronização entre cards, telas e abas.
+- [x] Catálogo DEMO diferencia componentes de computadores completos e não publica benchmarks ou desempenho estimado.
+- [ ] Integrações reais, atualização de catálogo, histórico verificável e checkout autorizado.
+
+O montador completo, compatibilidade, PC Score avançado e IA foram adiados para depois da validação da descoberta de ofertas.
+
 ## Indicadores para validação comercial
 Cliques, taxa de clique, receita efetivamente atribuída, atualidade do catálogo, retenção, montagens salvas, alertas e custos. Não tratar hipóteses financeiras como previsão.

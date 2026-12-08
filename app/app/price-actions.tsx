@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import type { Offer } from "../data/offers";
 import styles from "./offer-feed.module.css";
 
-const alertsKey = "explorapromo:price-alerts:v1";
-const activityEvent = "explorapromo:price-activity-changed";
+export const PRICE_ALERTS_STORAGE_KEY = "explorapromo:price-alerts:v1";
+export const PRICE_ACTIVITY_EVENT = "explorapromo:price-activity-changed";
 
 type PriceAlert = {
   offerId: string;
@@ -15,7 +15,7 @@ type PriceAlert = {
 
 function readAlerts(): PriceAlert[] {
   try {
-    const value = JSON.parse(window.localStorage.getItem(alertsKey) ?? "[]");
+    const value = JSON.parse(window.localStorage.getItem(PRICE_ALERTS_STORAGE_KEY) ?? "[]");
     return Array.isArray(value) ? value : [];
   } catch {
     return [];
@@ -23,8 +23,8 @@ function readAlerts(): PriceAlert[] {
 }
 
 function writeAlerts(alerts: PriceAlert[]) {
-  window.localStorage.setItem(alertsKey, JSON.stringify(alerts));
-  window.dispatchEvent(new Event(activityEvent));
+  window.localStorage.setItem(PRICE_ALERTS_STORAGE_KEY, JSON.stringify(alerts));
+  window.dispatchEvent(new Event(PRICE_ACTIVITY_EVENT));
 }
 
 export default function PriceActions({ offer }: { offer: Offer }) {
@@ -35,10 +35,10 @@ export default function PriceActions({ offer }: { offer: Offer }) {
     const sync = () => setAlerted(readAlerts().some((alert) => alert.offerId === offer.id));
     sync();
     window.addEventListener("storage", sync);
-    window.addEventListener(activityEvent, sync);
+    window.addEventListener(PRICE_ACTIVITY_EVENT, sync);
     return () => {
       window.removeEventListener("storage", sync);
-      window.removeEventListener(activityEvent, sync);
+      window.removeEventListener(PRICE_ACTIVITY_EVENT, sync);
     };
   }, [offer.id]);
 

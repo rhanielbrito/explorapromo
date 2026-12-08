@@ -24,8 +24,28 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - A troca de perfil preserva orçamento definido manualmente; caso contrário, aplica apenas o orçamento DEMO sugerido pelo perfil. `Todos` remove a sugestão.
 - O orçamento é uma preferência de conjunto e não filtra ofertas individuais nem ativa ranking, compatibilidade ou recomendações nesta fase.
 - A seleção usa controles acessíveis e rolagem horizontal em telas estreitas; o feed existente permanece fora do estado de personalização.
+- O orçamento persistido e digitado respeita o mínimo do controle (R$ 1.000); valores maiores continuam aceitos e o campo vazio remove o limite.
+
+## Decisões técnicas do Meu PC
+- A rota `/meu-pc` usa o catálogo existente como fonte exclusivamente DEMO, sem afirmar disponibilidade, histórico, benchmark, compatibilidade ou PC Score.
+- A montagem é persistida em `localStorage` sob `explorapromo:pc-builder:v1`, com fallback seguro quando o storage não está disponível.
+- RAM, armazenamento e periféricos aceitam múltiplos itens; os demais slots substituem o componente anterior. Componentes marcados como já possuídos não entram no valor “A gastar”, mas permanecem no total dos componentes.
+- Preço-alvo, busca e filtro “Só dentro da meta” são estados locais por categoria e não removem componentes já selecionados.
 
 ## Decisão de publicação estática
 
 - O deploy do Cloudflare é executado na raiz do repositório e usa o `wrangler.jsonc` raiz, apontando para `app/out`.
 - O build deve ser executado antes do deploy com `cd app && npm ci && npm run build`; o Wrangler não gera a saída do Next.js sozinho.
+
+## Simplificação do MVP — 08/12/2026
+- A navegação principal prioriza Explorar, Encontrar PC e Favoritos. `/meu-pc` permanece preservado como código existente, mas não é destaque do MVP simplificado.
+- Encontrar PC filtra apenas ofertas marcadas como notebook ou desktop completo; componentes individuais não entram nesse resultado.
+- Finalidade e orçamento são filtros locais reativos, sem ranking, benchmark, FPS ou recomendação de desempenho inventados.
+- Favoritos usam somente IDs em `localStorage` (`explorapromo:favorites:v1`) e um evento local/storage para sincronização entre cards, páginas e abas.
+- O catálogo pode conter campos opcionais de tipo, finalidades, especificações e preço anterior; a ausência de preço anterior permanece explícita.
+- Montador avançado, PC Score, compatibilidade e IA ficam adiados até existirem dados reais, metodologia validada e critérios de publicação.
+
+## Ajuste visual da descoberta — 08/12/2026
+- O bloco “Personalize sua exploração” foi removido da página inicial para manter o feed de ofertas direto.
+- A rota `/encontrar-pc` concentra a jornada visual de descoberta: tipo de PC, finalidade, preço máximo, Favoritos e feed de computadores DEMO.
+- Os filtros ficam agrupados em um painel único e o botão “Buscar promoções” conduz o usuário aos resultados filtrados.

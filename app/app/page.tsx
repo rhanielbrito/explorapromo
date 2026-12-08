@@ -1,5 +1,5 @@
 import OfferFeed from "./offer-feed";
-import PcProfileSelector from "./pc-profile-selector";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -9,7 +9,8 @@ export default function Home() {
           <div className="brand"><span className="brand-mark">⌁</span>Explora<span>Promo</span></div>
           <nav className="header-nav" aria-label="Navegação principal">
             <a href="#feed">Explorar</a>
-            <a href="#alerts">Alertas</a>
+            <Link href="/encontrar-pc">Encontrar PC</Link>
+            <Link href="/favoritos">Favoritos</Link>
           </nav>
         </div>
       </header>
@@ -19,7 +20,6 @@ export default function Home() {
           <h1>O melhor da <em>Tech</em>,<br /> no seu radar.</h1>
           <p>Descubra equipamentos, periféricos e upgrades selecionados. Ative alertas e acompanhe o histórico de cada preço.</p>
         </div>
-        <PcProfileSelector />
         <OfferFeed />
       </main>
     </>

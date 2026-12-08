@@ -18,6 +18,7 @@ export type PcPreferences = {
 };
 
 export const PC_PREFERENCES_STORAGE_KEY = "explorapromo:pc-preferences:v1";
+export const MIN_PC_BUDGET_CENTS = 100000;
 
 export const pcProfiles: ReadonlyArray<{
   id: PcProfileId;
@@ -62,7 +63,7 @@ export function parsePcPreferences(value: unknown): PcPreferences | null {
   if (!value || typeof value !== "object") return null;
   const candidate = value as Partial<PcPreferences>;
   const validBudget = candidate.budgetCents === null ||
-    (typeof candidate.budgetCents === "number" && Number.isSafeInteger(candidate.budgetCents) && candidate.budgetCents >= 0);
+    (typeof candidate.budgetCents === "number" && Number.isSafeInteger(candidate.budgetCents) && candidate.budgetCents >= MIN_PC_BUDGET_CENTS);
 
   if (candidate.version !== 1 || !isProfileId(candidate.profileId) || !isPurpose(candidate.purpose) ||
       !isBudgetSource(candidate.budgetSource) || !validBudget) return null;

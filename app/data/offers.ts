@@ -16,8 +16,12 @@ export type Offer = {
   description?: string;
   link: string;
   createdAt: string;
-  source: "Amazon · manual" | "Mercado Livre · manual";
+  source: "Amazon · manual" | "Mercado Livre · manual" | "Catálogo DEMO · manual";
   priceHistory: PricePoint[];
+  productType?: "component" | "notebook" | "desktop";
+  purposes?: Array<"studies" | "work" | "gaming">;
+  specs?: string[];
+  previousPrice?: number;
 };
 
 const productImages = {
@@ -293,7 +297,7 @@ const listings: OfferListing[] = [
   },
 ];
 
-export const offers: Offer[] = listings.map(({ image, ...listing }, index) => {
+const componentOffers: Offer[] = listings.map(({ image, ...listing }, index) => {
   const [imageAlt, imageRatio, imageUrl] = productImages[image];
   const currentDate = new Date(Date.UTC(2026, 11, 7 - index));
   const source = index % 2 === 0 ? "Mercado Livre · manual" : "Amazon · manual";
@@ -312,5 +316,29 @@ export const offers: Offer[] = listings.map(({ image, ...listing }, index) => {
     createdAt: currentDate.toISOString(),
     source,
     priceHistory: history,
+    productType: "component",
   };
 });
+
+const computerImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect width='800' height='520' fill='%23232c39'/%3E%3Crect x='120' y='80' width='560' height='300' rx='18' fill='%23151c26' stroke='%237de3ff' stroke-width='10'/%3E%3Cpath d='M300 440h200M350 380v60M450 380v60' stroke='%23a8ed8b' stroke-width='12'/%3E%3C/svg%3E";
+
+const completeComputerListings: Array<Omit<Offer, "createdAt" | "priceHistory" | "imageUrl" | "imageAlt" | "imageRatio" | "source">> = [
+  { id: "notebook-estudos-demo", name: "Notebook DEMO para estudos", category: "Notebooks", store: "Catálogo DEMO", originalPrice: 2199.9, price: 1999.9, previousPrice: 2199.9, description: "Computador completo demonstrativo para navegação, textos e aulas.", link: "https://example.com/ofertas/notebook-estudos-demo", productType: "notebook", purposes: ["studies"], specs: ["Tela 15,6\"", "8 GB RAM DEMO", "SSD 256 GB DEMO"] },
+  { id: "notebook-trabalho-demo", name: "Notebook DEMO para trabalho", category: "Notebooks", store: "Catálogo DEMO", originalPrice: 3299.9, price: 2999.9, previousPrice: 3299.9, description: "Computador completo demonstrativo para produtividade e videoconferências.", link: "https://example.com/ofertas/notebook-trabalho-demo", productType: "notebook", purposes: ["work", "studies"], specs: ["Tela 15,6\"", "16 GB RAM DEMO", "SSD 512 GB DEMO"] },
+  { id: "notebook-jogos-demo", name: "Notebook DEMO para jogos", category: "Notebooks", store: "Catálogo DEMO", originalPrice: 4999.9, price: 4499.9, previousPrice: 4999.9, description: "Computador completo demonstrativo para jogos; sem benchmark verificado.", link: "https://example.com/ofertas/notebook-jogos-demo", productType: "notebook", purposes: ["gaming"], specs: ["Tela 15,6\"", "16 GB RAM DEMO", "GPU dedicada DEMO"] },
+  { id: "desktop-estudos-demo", name: "Desktop DEMO para estudos", category: "Computadores desktop", store: "Catálogo DEMO", originalPrice: 2499.9, price: 2299.9, previousPrice: 2499.9, description: "Computador desktop completo demonstrativo para tarefas de estudo.", link: "https://example.com/ofertas/desktop-estudos-demo", productType: "desktop", purposes: ["studies"], specs: ["Monitor não incluído", "8 GB RAM DEMO", "SSD 480 GB DEMO"] },
+  { id: "desktop-trabalho-demo", name: "Desktop DEMO para trabalho", category: "Computadores desktop", store: "Catálogo DEMO", originalPrice: 3999.9, price: 3599.9, previousPrice: 3999.9, description: "Computador desktop completo demonstrativo para produtividade.", link: "https://example.com/ofertas/desktop-trabalho-demo", productType: "desktop", purposes: ["work", "studies"], specs: ["Monitor não incluído", "16 GB RAM DEMO", "SSD 1 TB DEMO"] },
+  { id: "desktop-jogos-demo", name: "Desktop DEMO para jogos", category: "Computadores desktop", store: "Catálogo DEMO", originalPrice: 5999.9, price: 5299.9, previousPrice: 5999.9, description: "Computador desktop completo demonstrativo; sem benchmark ou FPS verificado.", link: "https://example.com/ofertas/desktop-jogos-demo", productType: "desktop", purposes: ["gaming"], specs: ["Monitor não incluído", "16 GB RAM DEMO", "GPU dedicada DEMO"] },
+];
+
+const completeComputerOffers: Offer[] = completeComputerListings.map((listing, index) => ({
+  ...listing,
+  imageUrl: computerImage,
+  imageAlt: `Ilustração demonstrativa de ${listing.name}`,
+  imageRatio: "4 / 3",
+  createdAt: new Date(Date.UTC(2026, 11, 8 - index)).toISOString(),
+  source: "Catálogo DEMO · manual",
+  priceHistory: [],
+}));
+
+export const offers: Offer[] = [...componentOffers, ...completeComputerOffers];
