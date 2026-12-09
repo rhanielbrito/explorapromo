@@ -47,6 +47,11 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - O catálogo pode conter campos opcionais de tipo, finalidades, especificações e preço anterior; a ausência de preço anterior permanece explícita.
 - Montador avançado, PC Score, compatibilidade e IA ficam adiados até existirem dados reais, metodologia validada e critérios de publicação.
 
+## Navegação principal — 09/12/2026
+- A página inicial `/` passa a apresentar a jornada Encontrar PC.
+- O feed geral de ofertas continua preservado em `/explorar`, acessado pelo menu “Explorar promos”.
+- `/encontrar-pc` permanece disponível para compatibilidade com links já compartilhados; a navegação aponta para a página inicial como destino principal.
+
 ## Ajuste visual da descoberta — 08/12/2026
 - O bloco “Personalize sua exploração” foi removido da página inicial para manter o feed de ofertas direto.
 - A rota `/encontrar-pc` concentra a jornada visual de descoberta: tipo de PC, finalidade, preço máximo, Favoritos e feed de computadores DEMO.

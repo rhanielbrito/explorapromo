@@ -6,7 +6,7 @@ export const metadata = { title: "Encontrar PC | ExploraPromo", description: "En
 
 export default function EncontrarPcPage() {
   return <>
-    <header className="site-header"><div className="feed-width header-content"><Link className="brand" href="/"><span className="brand-mark">⌁</span>Explora<span>Promo</span></Link><nav className="header-nav" aria-label="Navegação principal"><Link href="/">Explorar</Link><Link href="/encontrar-pc" aria-current="page">Encontrar PC</Link><Link href="/favoritos">Favoritos</Link></nav></div></header>
+    <header className="site-header"><div className="feed-width header-content"><Link className="brand" href="/"><span className="brand-mark">⌁</span>Explora<span>Promo</span></Link><nav className="header-nav" aria-label="Navegação principal"><Link href="/explorar">Explorar promos</Link><Link href="/" aria-current="page">Encontrar PC</Link><Link href="/favoritos">Favoritos</Link></nav></div></header>
     <main className={`feed-width ${styles.finder}`}>
       <div className={styles.finderHeader}>
         <span className={styles.finderKicker}>GUIA RÁPIDO · DEMO</span>

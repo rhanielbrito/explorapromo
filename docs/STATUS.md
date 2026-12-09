@@ -48,6 +48,11 @@ Correção do pipeline de publicação:
 
 ## Simplificação do MVP — Encontrar PC
 
+Atualização de navegação — 09/12/2026:
+- A raiz `/` agora abre Encontrar PC como página principal.
+- O feed geral foi preservado em `/explorar` e está disponível pelo botão “Explorar promos” na navegação.
+- As demais páginas atualizam o menu para apontar a jornada principal à raiz e o feed a `/explorar`.
+
 Branch de trabalho: `feature/encontrar-pc-mvp`, criada preservando as alterações existentes.
 
 - Adicionada a rota `/encontrar-pc` com seleção de Notebook/Desktop, finalidades Estudos/Trabalho/Jogos, preço máximo, atalhos até R$ 2.000/R$ 3.000/R$ 4.000/R$ 5.000 e limpeza de filtros.
