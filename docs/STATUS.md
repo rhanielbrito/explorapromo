@@ -40,6 +40,12 @@ Próxima ação: executar teste visual local em desktop/mobile quando o ambiente
 
 Correção de publicação: adicionado `wrangler.jsonc` na raiz para que `npx wrangler deploy` encontre a saída estática em `app/out`. O ambiente de deploy deve executar `cd app && npm ci && npm run build` antes do comando Wrangler.
 
+Correção do pipeline de publicação:
+- Adicionado workflow manual `.github/workflows/deploy-cloudflare.yml`, que instala as dependências do app, gera a exportação estática Next.js e publica com Wrangler usando a configuração da raiz.
+- Adicionado `npm run deploy` no app para o mesmo fluxo local.
+- O workflow depende dos secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`; configure-os em Settings → Secrets and variables → Actions. O comando OpenNext deve ser removido das configurações antigas do pipeline Cloudflare Pages/Workers.
+- Publicação não executada nesta alteração; o workflow inicia apenas por acionamento manual.
+
 ## Simplificação do MVP — Encontrar PC
 
 Branch de trabalho: `feature/encontrar-pc-mvp`, criada preservando as alterações existentes.

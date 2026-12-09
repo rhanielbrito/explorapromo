@@ -36,6 +36,8 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 
 - O deploy do Cloudflare é executado na raiz do repositório e usa o `wrangler.jsonc` raiz, apontando para `app/out`.
 - O build deve ser executado antes do deploy com `cd app && npm ci && npm run build`; o Wrangler não gera a saída do Next.js sozinho.
+- O deploy automatizado usa GitHub Actions manual (`workflow_dispatch`) para executar o build estático e `wrangler deploy` com o arquivo raiz; não usar o preset OpenNext do Cloudflare para este projeto.
+- O workflow requer os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`; nenhum segredo deve ser armazenado no repositório.
 
 ## Simplificação do MVP — 08/12/2026
 - A navegação principal prioriza Explorar, Encontrar PC e Favoritos. `/meu-pc` permanece preservado como código existente, mas não é destaque do MVP simplificado.
