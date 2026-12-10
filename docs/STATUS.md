@@ -77,3 +77,32 @@ Validação desta entrega:
 - `npm run lint`: passou.
 - `npm run build`: Turbopack bloqueado pelo ambiente (`Operation not permitted` ao criar processo/associar porta); `npx next build --webpack`: passou e gerou `/encontrar-pc`, `/favoritos` e `/meu-pc`.
 - Não há testes automatizados configurados no `package.json`; teste visual em navegador continua pendente.
+
+## Ajuste do cabeçalho — 09/12/2026
+- Removido “GUIA RÁPIDO · DEMO” da abertura de `/` e `/encontrar-pc`.
+- Os menus passaram para baixo da logo no cabeçalho das páginas públicas; a navegação quebra a linha em telas estreitas sem causar rolagem horizontal global.
+- Validação local: `npm run lint` e `npm run build` passaram. No navegador, a navegação ficou abaixo da logo em 1280 px e 375 px; o selo não aparece nas duas rotas e não houve overflow global em 375 px.
+
+## Cadastro manual de notebooks — 09/12/2026
+
+- Sete notebooks dos links enviados foram adicionados ao catálogo local com imagem do anúncio, descrição, especificações, preço observado e perfil sugerido.
+- Os cards distinguem preços consultados dos itens DEMO, identificam condições de Pix e mostram a data da consulta. O histórico fica indisponível onde não há série de preços.
+- Preço e disponibilidade dependem de nova conferência na loja; não há sincronização automática.
+- Validação: `npm run lint` e `npm run build` passaram; o navegador exibiu 13 computadores ao todo e 2 notebooks no filtro Gamer. A imagem local testada respondeu HTTP 200 como `image/webp`.
+
+## Conector Mercado Livre — 09/12/2026
+
+- Identificados os IDs dos sete anúncios e adicionado o sincronizador de leitura da API oficial para item, atividade e preços. A resposta HTTP 403 sem token confirmou que a consulta real depende de autenticação.
+- O catálogo usa o último snapshot válido durante o build; na ausência de sincronização, mantém os dados manuais datados. Não há token configurado, renovação OAuth, agendamento ou atualização automática do site publicado.
+- Instruções e limites operacionais em `docs/MERCADOLIVRE.md`.
+- Validação: 4 testes do conector passaram, `npm run lint` e `npm run build` passaram, e `git diff --check` passou. `npm run sync:ml` sem token encerrou com instrução de configurar `MELI_ACCESS_TOKEN`; nenhuma consulta autenticada foi executada.
+
+## Alertas de preço no MVP — 10/12/2026
+
+- Definidos alertas individuais por e-mail após a atualização de ofertas no painel e divulgação manual de promoções em um Canal do WhatsApp. Consulte [Registro de decisões](DECISIONS.md#alertas-de-preço-no-mvp--10122026).
+- A implementação dos envios por e-mail e a inclusão do link do canal no site estão pendentes. Os alertas locais atuais seguem em demonstração.
+
+## Vitrine de ofertas e páginas por configuração — 10/12/2026
+
+- Adicionadas vitrine inicial com sete notebooks conferidos, ficha técnica padronizada nos cards e sete páginas estáticas compartilháveis por configuração.
+- Os preços dependem da última consulta registrada. Novos filtros de hardware, histórico real e envios por e-mail continuam pendentes.

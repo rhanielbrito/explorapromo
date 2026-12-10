@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "sync:ml": "node scripts/sync-mercadolivre.mjs",
     "deploy": "npm run build && cd .. && npx wrangler deploy --config wrangler.jsonc",
     "start": "next start",
     "lint": "eslint"

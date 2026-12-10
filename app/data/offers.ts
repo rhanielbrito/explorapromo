@@ -1,6 +1,14 @@
+import { verifiedNotebooks } from "./verified-notebooks";
+import marketplaceSnapshot from "./mercadolivre-snapshot.json";
+
 export type PricePoint = {
   date: string;
   price: number;
+};
+
+export type ComputerConfiguration = {
+  slug: string;
+  fields: Partial<Record<"cpu" | "gpu" | "ram" | "storage" | "display", string>>;
 };
 
 export type Offer = {
@@ -16,12 +24,16 @@ export type Offer = {
   description?: string;
   link: string;
   createdAt: string;
-  source: "Amazon · manual" | "Mercado Livre · manual" | "Catálogo DEMO · manual";
+  source: "Amazon · manual" | "Mercado Livre · manual" | "Catálogo DEMO · manual" | "Mercado Livre · consulta manual";
   priceHistory: PricePoint[];
   productType?: "component" | "notebook" | "desktop";
   purposes?: Array<"studies" | "work" | "gaming">;
   specs?: string[];
+  configuration?: ComputerConfiguration;
+  observationSource?: "API oficial";
   previousPrice?: number;
+  observedAt?: string;
+  paymentNote?: string;
 };
 
 const productImages = {
@@ -300,7 +312,7 @@ const listings: OfferListing[] = [
 const componentOffers: Offer[] = listings.map(({ image, ...listing }, index) => {
   const [imageAlt, imageRatio, imageUrl] = productImages[image];
   const currentDate = new Date(Date.UTC(2026, 11, 7 - index));
-  const source = index % 2 === 0 ? "Mercado Livre · manual" : "Amazon · manual";
+  const source = "Catálogo DEMO · manual";
   const history = [
     { date: "2026-11-07", price: listing.originalPrice },
     { date: "2026-11-21", price: Math.round(listing.originalPrice * 0.92 * 100) / 100 },
@@ -341,4 +353,27 @@ const completeComputerOffers: Offer[] = completeComputerListings.map((listing, i
   priceHistory: [],
 }));
 
-export const offers: Offer[] = [...componentOffers, ...completeComputerOffers];
+type MarketplaceSnapshotItem = {
+  offerId: string;
+  active: boolean;
+  price?: number;
+  originalPrice?: number;
+  observedAt: string;
+};
+
+const snapshotById = new Map(
+  (marketplaceSnapshot.items as MarketplaceSnapshotItem[]).map((item) => [item.offerId, item]),
+);
+
+const refreshedNotebooks = verifiedNotebooks.flatMap((offer): Offer[] => {
+  const update = snapshotById.get(offer.id);
+  if (!update) return [offer];
+  if (!update.active) return [];
+  if (typeof update.price !== "number" || !Number.isFinite(update.price) || update.price <= 0 ||
+      typeof update.originalPrice !== "number" || update.originalPrice < update.price ||
+      !Number.isFinite(update.originalPrice) || !Number.isFinite(Date.parse(update.observedAt))) return [offer];
+  return [{ ...offer, price: update.price, originalPrice: update.originalPrice,
+    observedAt: update.observedAt.slice(0, 10), observationSource: "API oficial", paymentNote: undefined }];
+});
+
+export const offers: Offer[] = [...refreshedNotebooks, ...componentOffers, ...completeComputerOffers];

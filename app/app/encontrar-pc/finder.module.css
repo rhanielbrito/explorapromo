@@ -10,15 +10,6 @@
   text-align: center;
 }
 
-.finderKicker {
-  display: inline-flex;
-  margin-bottom: 0.8rem;
-  color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 850;
-  letter-spacing: 0.16em;
-}
-
 .finderHeader h1 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.45rem);

@@ -64,3 +64,32 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - Adiar a busca externa em tempo real.
 - Priorizar uma lista interna de promoções captadas aproximadamente de hora em hora em marketplaces parceiros, usando somente APIs, feeds ou métodos autorizados.
 - Cada oferta deverá manter origem, loja, preço, disponibilidade e horário da última verificação; até a integração autorizada, os dados permanecem DEMO.
+
+## Cabeçalho e descoberta — 09/12/2026
+- A navegação principal fica em uma linha abaixo da logo nas páginas que usam o cabeçalho compartilhado, com quebra de linha em telas estreitas.
+- O selo “GUIA RÁPIDO · DEMO” sai da abertura de Encontrar PC nas rotas `/` e `/encontrar-pc`; os produtos e preços demonstrativos continuam identificados como DEMO nos resultados.
+
+## Cadastro manual de notebooks — 09/12/2026
+
+- Os sete links enviados pelo usuário foram cadastrados como anúncios consultados manualmente, com imagem, especificações anunciadas, preço observado, data de consulta e link original. Não há atualização automática de preço ou disponibilidade.
+- Os perfis Estudo, Trabalho e Gamer são sugestões de navegação baseadas nas especificações anunciadas, sem alegação de benchmark ou compatibilidade verificada.
+- Preço anterior aparece somente quando informado pelo anúncio; preço no Pix é identificado. Histórico não é exibido para esses anúncios porque existe apenas uma observação. Itens demonstrativos seguem identificados como DEMO.
+
+## Consulta à API do Mercado Livre — 09/12/2026
+
+- O primeiro conector consulta somente os sete IDs de anúncio já conferidos, usando a API oficial com token de acesso no ambiente do processo. A descoberta de novos itens fica para depois da validação de permissões.
+- O snapshot de preços e atividade é gravado de forma atômica após todas as consultas; falhas preservam o catálogo anterior. A exportação estática requer novo build para refletir o snapshot.
+- Preços restritos a outros contextos não são exibidos como preço geral. O conector não presume preço no Pix nem cria histórico ou links afiliados.
+
+## Alertas de preço no MVP — 10/12/2026
+
+- O site oferece alertas individuais por e-mail. O visitante escolhe um produto e um preço-alvo, informa seu e-mail e pode cancelar pelo link no aviso.
+- Na primeira versão, a atualização de uma oferta pelo painel aciona a verificação. Se a oferta estiver disponível e o preço atingir ou ficar abaixo do alvo, o ExploraPromo envia um e-mail com o preço observado e um link para a oferta no site. O envio é registrado para evitar repetir o aviso sobre a mesma queda.
+- O Canal do WhatsApp divulga promoções gerais por publicação manual. O site oferece um link para seguir o canal. Alertas individuais automáticos por WhatsApp ficam fora do escopo inicial.
+- A verificação agendada de preços fica para a fase de automação, quando houver uma fonte autorizada.
+
+## Vitrine de ofertas e páginas por configuração — 10/12/2026
+
+- A página inicial prioriza as ofertas conferidas de notebooks e PCs. A busca guiada continua em `/encontrar-pc` e o catálogo geral em `/explorar`.
+- Os cards mostram CPU, GPU, RAM, SSD e tela com os dados cadastrados e deixam explícitos os campos sem confirmação. Preço consultado, data e modalidade de pagamento aparecem junto da oferta.
+- Cada configuração cadastrada tem um endereço estável sob `/modelos/`, independente do anúncio da loja. A página reúne apenas ofertas vinculadas àquela configuração e continua disponível se o anúncio sair do catálogo.

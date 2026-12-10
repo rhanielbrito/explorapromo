@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteHeader from "../site-header";
 import OfferFeed from "../offer-feed";
 
 export const metadata = {
@@ -8,16 +8,7 @@ export const metadata = {
 
 export default function ExplorarPage() {
   return <>
-    <header className="site-header">
-      <div className="feed-width header-content">
-        <Link className="brand" href="/"><span className="brand-mark">⌁</span>Explora<span>Promo</span></Link>
-        <nav className="header-nav" aria-label="Navegação principal">
-          <Link href="/explorar" aria-current="page">Explorar promos</Link>
-          <Link href="/">Encontrar PC</Link>
-          <Link href="/favoritos">Favoritos</Link>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader current="/explorar" />
     <main className="feed-width" id="feed">
       <div className="intro">
         <p className="eyebrow"><span /> INTELLIGENCE FOR YOUR SETUP</p>

@@ -62,7 +62,7 @@ export default function PriceActions({ offer }: { offer: Offer }) {
         <span aria-hidden="true">{alerted ? "●" : "◌"}</span>
         {alerted ? "Alerta ativo" : "Alertar preço"}
       </button>
-      <button
+      {offer.priceHistory.length > 0 && <button
         type="button"
         className={styles.actionButton}
         onClick={() => setShowHistory((current) => !current)}
@@ -70,8 +70,8 @@ export default function PriceActions({ offer }: { offer: Offer }) {
       >
         <span aria-hidden="true">⌁</span>
         Histórico
-      </button>
-      {showHistory && (
+      </button>}
+      {showHistory && offer.priceHistory.length > 0 && (
         <div className={styles.history}>
           <strong>Histórico de preço · {offer.source}</strong>
           {offer.priceHistory.map((point) => (

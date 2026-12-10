@@ -1,23 +1,38 @@
 import Link from "next/link";
-import ComputerFeed from "./computer-feed";
-import styles from "./encontrar-pc/finder.module.css";
+import { offers } from "../data/offers";
+import OfferCard from "./offer-card";
+import SiteHeader from "./site-header";
+import styles from "./showcase.module.css";
 
 export const metadata = {
-  title: "Encontrar PC | ExploraPromo",
-  description: "Encontre notebooks e desktops demonstrativos por finalidade e orçamento.",
+  title: "Ofertas de notebooks e PCs | ExploraPromo",
+  description: "Compare ofertas selecionadas de notebooks e PCs por configuração, preço e loja.",
 };
 
 export default function Home() {
-  return <>
-    <header className="site-header"><div className="feed-width header-content"><Link className="brand" href="/"><span className="brand-mark">⌁</span>Explora<span>Promo</span></Link><nav className="header-nav" aria-label="Navegação principal"><Link href="/explorar">Explorar promos</Link><Link href="/" aria-current="page">Encontrar PC</Link><Link href="/favoritos">Favoritos</Link></nav></div></header>
-    <main className={`feed-width ${styles.finder}`}>
-      <div className={styles.finderHeader}>
-        <span className={styles.finderKicker}>GUIA RÁPIDO · DEMO</span>
-        <h1>Qual tipo de PC você precisa?</h1>
-        <p>Escolha o formato, a finalidade e o preço máximo para encontrar opções demonstrativas.</p>
-        <Link className={styles.favoriteLink} href="/favoritos"><span className={styles.favoriteIcon} aria-hidden="true">♡</span>Favoritos</Link>
-      </div>
-      <ComputerFeed />
-    </main>
-  </>;
+  const featuredOffers = offers.filter((offer) => offer.configuration && offer.observedAt);
+
+  return (
+    <>
+      <SiteHeader current="/" />
+      <main className="feed-width">
+        <div className={styles.intro}>
+          <div>
+            <h1>Ofertas de notebooks e PCs</h1>
+            <p>Compare configurações e preços conferidos nas lojas.</p>
+          </div>
+          <Link className={styles.textLink} href="/encontrar-pc">Encontre um PC para o seu orçamento →</Link>
+        </div>
+        {featuredOffers.length > 0 ? (
+          <ul className={styles.showcaseGrid} role="list" aria-label="Ofertas selecionadas">
+            {featuredOffers.map((offer) => (
+              <li key={offer.id}><OfferCard offer={offer} showcase /></li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-state">Nenhuma oferta conferida disponível no momento.</p>
+        )}
+      </main>
+    </>
+  );
 }

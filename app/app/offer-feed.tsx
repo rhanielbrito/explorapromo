@@ -99,7 +99,7 @@ export default function OfferFeed() {
   return (
     <section aria-label="Feed de ofertas" id="alerts">
       <p className={styles.demoNotice} role="note">
-        Demonstração: os itens, preços, lojas e históricos exibidos neste feed são dados DEMO e não representam ofertas disponíveis ou preços de mercado.
+        O feed mistura anúncios consultados manualmente, com data indicada em cada card, e itens DEMO. Confirme preço e disponibilidade na loja; itens DEMO não representam ofertas reais.
       </p>
       <PriceAlertSummary />
       <div className="filters">

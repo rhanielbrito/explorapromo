@@ -527,3 +527,73 @@
   .skeletons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .skeleton:nth-child(5) { display: block; }
 }
+
+.showcaseCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.showcaseCard .details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.showcaseCard .cardActions {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.configurationImage {
+  background: #fff;
+}
+
+.configurationImage img {
+  object-fit: contain;
+}
+
+.specList {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+}
+
+.specList > div {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.specList dt,
+.referencePrice {
+  color: var(--muted);
+}
+
+.referencePrice,
+.payment {
+  font-size: 0.8rem;
+}
+
+.payment {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.cardActions {
+  margin-top: 0.85rem;
+}
+
+.modelLink {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.modelLink:hover,
+.details h2 a:hover {
+  text-decoration: underline;
+}
