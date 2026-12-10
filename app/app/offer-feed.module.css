@@ -5,7 +5,7 @@
   column-gap: 1rem;
 }
 
-.demoNotice {
+.catalogNotice {
   margin-bottom: 1rem;
   padding: 0.75rem 0.9rem;
   border: 1px solid #665b32;
@@ -92,17 +92,6 @@
   justify-items: center;
 }
 
-.filterIntro {
-  display: grid;
-  gap: 0.25rem;
-  width: 100%;
-  text-align: left;
-}
-
-.filterIntro strong { font-size: 1.05rem; }
-.filterIntro span { color: var(--muted); font-size: 0.82rem; }
-
-.choiceField,
 .budgetField {
   display: grid;
   gap: 0.55rem;
@@ -195,7 +184,6 @@
   text-align: center;
 }
 
-.computerFilters select,
 .computerFilters input {
   min-height: 2.8rem;
   padding: 0.55rem 0.7rem;
@@ -206,14 +194,6 @@
   font: inherit;
 }
 
-.choiceGroup,
-.budgetShortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.choiceGroup button,
 .budgetShortcuts button {
   min-height: 2.65rem;
   padding: 0.45rem 0.75rem;
@@ -225,35 +205,6 @@
   font-weight: 750;
 }
 
-.choiceGroup button { flex: 1 1 8rem; font-size: 1rem; }
-.choiceGroup {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-  gap: 0.7rem;
-}
-
-.choiceGroup button {
-  display: inline-flex;
-  min-height: 3.2rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.8rem;
-  background: linear-gradient(180deg, #1c2632, #151c26);
-  font-size: 1rem;
-}
-
-.choiceGroup button:hover {
-  border-color: var(--cyan);
-  color: #f0f4f9;
-}
-
-.choiceGroup button.choiceActive {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, #29482d, #203323);
-  box-shadow: 0 0 0 2px rgba(168, 237, 139, 0.1), 0 8px 20px rgba(0, 0, 0, 0.16);
-}
 .choiceActive { border-color: var(--accent) !important; background: #203323 !important; color: var(--accent) !important; }
 .budgetShortcuts {
   display: grid;
@@ -336,8 +287,6 @@
 
 @media (min-width: 42rem) {
   .computerFilters { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
-  .filterIntro,
-  .choiceField,
   .budgetField,
   .filterActions { grid-column: 1 / -1; }
   .purposeGroup { align-self: end; }

@@ -10,6 +10,7 @@ type AdminOffer = Pick<Offer, "id" | "name" | "category" | "store" | "originalPr
 
 const storageKey = "explorapromo:admin-offers:v1";
 const changeEvent = "explorapromo:admin-offers-changed";
+const notebookCategory = "Notebooks";
 const initialOffers: AdminOffer[] = offers.map(
   ({ id, name, category, store, originalPrice, price, link }) =>
     ({ id, name, category, store, originalPrice, price, link, active: true }),
@@ -44,7 +45,9 @@ function readOffers(saved: string | null): AdminOffer[] {
 
 export default function OfferAdmin() {
   const saved = useSyncExternalStore(subscribe, readStorage, () => null);
-  const entries = readOffers(saved);
+  const entries = readOffers(saved).filter((offer) =>
+    typeof offer?.category === "string" && offer.category.trim().toLowerCase() === notebookCategory.toLowerCase(),
+  );
   const [editingId, setEditingId] = useState<string>();
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -77,7 +80,7 @@ export default function OfferAdmin() {
     const data = new FormData(form);
     const fields = {
       name: String(data.get("name")).trim(),
-      category: String(data.get("category")).trim(),
+      category: notebookCategory,
       store: String(data.get("store")).trim(),
       price: Number(data.get("price")),
       originalPrice: Number(data.get("originalPrice")),
@@ -85,8 +88,8 @@ export default function OfferAdmin() {
     };
 
     setNotice("");
-    if (!fields.name || !fields.category || !fields.store) {
-      setError("Preencha produto, categoria e loja.");
+    if (!fields.name || !fields.store) {
+      setError("Preencha o modelo do notebook e a loja.");
       return;
     }
     if (!/^https?:\/\//i.test(fields.link)) {
@@ -100,7 +103,7 @@ export default function OfferAdmin() {
 
     const updated = save(
       (current) => editing
-        ? current.map((offer) => offer.id === editing.id ? { ...offer, ...fields } : offer)
+        ? current.map((offer) => offer?.id === editing.id ? { ...offer, ...fields } : offer)
         : [{ ...fields, id: crypto.randomUUID(), active: true }, ...current],
       editing ? "Oferta atualizada." : "Oferta cadastrada.",
     );
@@ -120,12 +123,8 @@ export default function OfferAdmin() {
         <form key={editing?.id ?? "new"} className={styles.panel} onSubmit={saveOffer}>
           <h2>{editing ? "Editar oferta" : "Cadastrar oferta"}</h2>
           <label>
-            Produto
+            Modelo do notebook
             <input ref={productField} name="name" required defaultValue={editing?.name} />
-          </label>
-          <label>
-            Categoria
-            <input name="category" required defaultValue={editing?.category} />
           </label>
           <label>
             Loja
@@ -182,7 +181,7 @@ export default function OfferAdmin() {
                   {offer.active && (
                     <button type="button" aria-label={`Desativar ${offer.name}`} onClick={() => {
                       save(
-                        (current) => current.map((item) => item.id === offer.id ? { ...item, active: false } : item),
+                        (current) => current.map((item) => item?.id === offer.id ? { ...item, active: false } : item),
                         "Oferta desativada.",
                       );
                     }}>

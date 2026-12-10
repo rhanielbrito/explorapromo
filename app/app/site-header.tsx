@@ -2,8 +2,7 @@ import Link from "next/link";
 
 const destinations = [
   { href: "/", label: "Ofertas" },
-  { href: "/encontrar-pc", label: "Encontrar PC" },
-  { href: "/explorar", label: "Explorar catálogo" },
+  { href: "/encontrar-pc", label: "Encontrar notebook" },
   { href: "/favoritos", label: "Favoritos" },
 ] as const;
 

@@ -62,12 +62,9 @@ Busca por orçamento e meta de desempenho, otimização de configurações compa
 ## 5. Métricas de negócio
 Visitantes, cliques atribuíveis, taxa de saída para loja, conversão quando informada pelo afiliado, receita por mil visitas, retorno de usuários, montagens salvas, precisão/atualidade de ofertas, alertas entregues. Não coletar informações desnecessárias. Meta inicial: publicar ofertas confiáveis e validar aquisição e monetização antes de investir em IA/otimização avançada.
 
-## 6. Simplificação do MVP — descoberta de computadores
-O MVP prioriza descoberta de ofertas de hardware, notebooks e computadores desktop completos. As experiências principais são Explorar, Encontrar PC e Favoritos.
+## 6. Escopo do MVP — notebooks
 
-- `/encontrar-pc` oferece seleção simples de Notebook/Desktop, finalidade Estudos/Trabalho/Jogos, preço máximo opcional e atalhos de orçamento até R$ 2.000, R$ 3.000, R$ 4.000 e R$ 5.000.
-- Resultados de computadores completos atualizam automaticamente conforme os filtros, sem botão de pesquisa, e reutilizam o feed masonry/infinito.
-- Cards podem ser favoritados sem autenticação; os IDs são persistidos localmente e sincronizados entre telas/abas.
-- O catálogo diferencia componentes de computadores completos e suporta tipo, finalidades, especificações, preço atual, preço anterior verificável, loja e link.
-- Enquanto não houver integrações reais, os dados demonstrativos devem permanecer explicitamente rotulados como DEMO.
-- Montador completo, PC Score avançado, compatibilidade e IA ficam adiados; implementações parciais existentes devem ser preservadas, mas não são prioridade de navegação.
+- A vitrine, o catálogo e os favoritos exibem apenas ofertas cadastradas de notebooks. O painel local também é exclusivo para notebooks.
+- Em Encontrar notebook, a pessoa pode filtrar por estudo, trabalho ou jogos e definir um preço máximo opcional, com atalhos de orçamento.
+- As fichas compartilháveis separam configurações do mesmo modelo e reúnem as ofertas vinculadas a cada versão.
+- Desktops, componentes, periféricos e montagem de PC ficam fora do MVP.

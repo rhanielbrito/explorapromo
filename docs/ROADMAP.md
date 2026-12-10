@@ -6,7 +6,7 @@
 | 1 | Seletor de PC e orçamento | Funciona em desktop/mobile, storage robusto, feed preservado, demo identificada, lint/test/build |
 | 2 | Catálogo e backend | Produtos/ofertas separados, dados reais testáveis, autorização e migrações |
 | 3 | Admin e afiliados | Cadastro real, links autorizados, disclosure, sem ofertas fictícias públicas |
-| 4 | MVP público | Domínio/hospedagem aprovados, SEO, segurança, métricas, ofertas reais e operação básica |
+| 4 | MVP público | Domínio/hospedagem aprovados, SEO, segurança, métricas, ofertas reais de notebooks e operação básica |
 | 5 | Automação e radar | Fontes aprovadas, histórico real, expiração, falhas e alertas monitorados |
 | 6 | Score e feed personalizado | Dados licenciados, metodologia calibrada, validação, transparência e fallback |
 | 7 | Montador e compatibilidade | Validação de conjunto, custo, itens faltantes, testes com configurações reais |

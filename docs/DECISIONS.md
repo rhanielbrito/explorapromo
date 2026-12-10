@@ -93,3 +93,9 @@ Verificar checkout atual, scripts, estrutura, disponibilidade de fontes autoriza
 - A página inicial prioriza as ofertas conferidas de notebooks e PCs. A busca guiada continua em `/encontrar-pc` e o catálogo geral em `/explorar`.
 - Os cards mostram CPU, GPU, RAM, SSD e tela com os dados cadastrados e deixam explícitos os campos sem confirmação. Preço consultado, data e modalidade de pagamento aparecem junto da oferta.
 - Cada configuração cadastrada tem um endereço estável sob `/modelos/`, independente do anúncio da loja. A página reúne apenas ofertas vinculadas àquela configuração e continua disponível se o anúncio sair do catálogo.
+
+## MVP exclusivo de notebooks — 10/12/2026
+
+- Vitrine, catálogo, favoritos e cadastro local passam a tratar exclusivamente de notebooks com ofertas conferidas.
+- A busca por finalidade e orçamento permanece em `/encontrar-pc`, com o rótulo Encontrar notebook. O endereço antigo do montador oferece um link para essa busca.
+- Desktops, componentes, periféricos e montador ficam fora da experiência publicada do MVP. O código e os dados do protótipo ficam separados do catálogo de notebooks.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { categories, getOfferPage, loadOfferPage, normalizeSearch, type OfferFilters } from "../data/offer-pages";
+import { getOfferPage, loadOfferPage, normalizeSearch } from "../data/offer-pages";
 import styles from "./offer-feed.module.css";
 import OfferGrid from "./offer-grid";
 import PriceAlertSummary from "./price-alert-summary";
@@ -14,8 +14,8 @@ function LoadingSkeleton() {
   );
 }
 
-function OfferResults({ search, category }: OfferFilters) {
-  const [results, setResults] = useState(() => getOfferPage({ search, category }));
+function OfferResults({ search }: { search: string }) {
+  const [results, setResults] = useState(() => getOfferPage(search));
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const request = useRef<AbortController | null>(null);
   const loadedOffset = useRef(0);
@@ -30,7 +30,7 @@ function OfferResults({ search, category }: OfferFilters) {
     setStatus("loading");
 
     try {
-      const page = await loadOfferPage({ search, category }, nextOffset, controller.signal);
+      const page = await loadOfferPage(search, nextOffset, controller.signal);
       if (controller.signal.aborted) return;
 
       loadedOffset.current = nextOffset;
@@ -44,7 +44,7 @@ function OfferResults({ search, category }: OfferFilters) {
     } finally {
       if (request.current === controller) request.current = null;
     }
-  }, [search, category, nextOffset]);
+  }, [search, nextOffset]);
 
   useEffect(() => () => request.current?.abort(), []);
 
@@ -67,7 +67,7 @@ function OfferResults({ search, category }: OfferFilters) {
       </p>
       {total === 0 ? (
         <div className="empty-state">
-          <p>Nenhuma oferta corresponde à busca e à categoria selecionada.</p>
+          <p>Nenhuma oferta de notebook corresponde à busca.</p>
         </div>
       ) : (
         <>
@@ -93,13 +93,12 @@ function OfferResults({ search, category }: OfferFilters) {
 
 export default function OfferFeed() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("");
   const search = normalizeSearch(query);
 
   return (
     <section aria-label="Feed de ofertas" id="alerts">
-      <p className={styles.demoNotice} role="note">
-        O feed mistura anúncios consultados manualmente, com data indicada em cada card, e itens DEMO. Confirme preço e disponibilidade na loja; itens DEMO não representam ofertas reais.
+      <p className={styles.catalogNotice} role="note">
+        Confira no card quando o preço foi consultado e confirme o valor e a disponibilidade na loja.
       </p>
       <PriceAlertSummary />
       <div className="filters">
@@ -107,26 +106,19 @@ export default function OfferFeed() {
           Buscar por nome
           <input
             type="search"
-            placeholder="Ex.: Ryzen, RTX ou SSD"
+            placeholder="Ex.: Acer Nitro, Galaxy Book ou Positivo Vision"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
-        <label>
-          Categoria
-          <select value={category} onChange={(event) => setCategory(event.target.value)}>
-            <option value="">Todas as categorias</option>
-            {categories.map((name) => <option key={name}>{name}</option>)}
-          </select>
-        </label>
-        {(query || category) && (
-          <button className={styles.clear} type="button" onClick={() => { setQuery(""); setCategory(""); }}>
-            Limpar filtros
+        {query && (
+          <button className={styles.clear} type="button" onClick={() => setQuery("")}>
+            Limpar busca
           </button>
         )}
       </div>
 
-      <OfferResults key={JSON.stringify([search, category])} search={search} category={category} />
+      <OfferResults key={search} search={search} />
     </section>
   );
 }

@@ -106,3 +106,17 @@ Validação desta entrega:
 
 - Adicionadas vitrine inicial com sete notebooks conferidos, ficha técnica padronizada nos cards e sete páginas estáticas compartilháveis por configuração.
 - Os preços dependem da última consulta registrada. Novos filtros de hardware, histórico real e envios por e-mail continuam pendentes.
+
+## MVP exclusivo de notebooks — 10/12/2026
+
+- A vitrine, a busca, o catálogo, os favoritos e o cadastro local foram restringidos a notebooks. Favoritos e alertas locais de categorias anteriores ficam fora da interface.
+- O site mantém as sete fichas por configuração e a rota de busca existente. As alterações do painel ainda ficam somente no navegador.
+
+## Navegação principal — 10/12/2026
+
+- Removida a opção “Explorar catálogo” do menu principal. A rota `/explorar` permanece disponível por endereço direto.
+
+## Filtro da página de ofertas — 10/12/2026
+
+- A vitrine inicial ganhou filtros simples por Estudos, Trabalho e Gamer, usando as finalidades já cadastradas nos notebooks. A seleção de uma opção filtra os cards; selecioná-la novamente restaura todas as ofertas.
+- Validação: lint e build passaram; no navegador, Estudos exibiu 6 ofertas, Trabalho 5, Gamer 1, e um segundo clique em Gamer restaurou as 7 ofertas.

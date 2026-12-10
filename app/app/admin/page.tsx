@@ -3,7 +3,7 @@ import Link from "next/link";
 import OfferAdmin from "./offer-admin";
 
 export const metadata: Metadata = {
-  title: "Gerenciar ofertas | ExploraPromo",
+  title: "Gerenciar ofertas de notebooks | ExploraPromo",
 };
 
 export default function AdminPage() {
@@ -19,8 +19,8 @@ export default function AdminPage() {
       </header>
       <main className="site-width">
         <div className="intro">
-          <h1>Gerenciar ofertas</h1>
-          <p>Use as ofertas fictícias para testar o cadastro. As alterações ficam neste navegador.</p>
+          <h1>Gerenciar ofertas de notebooks</h1>
+          <p>Cadastre ofertas de notebooks. As alterações ficam neste navegador.</p>
         </div>
         <OfferAdmin />
       </main>

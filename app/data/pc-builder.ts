@@ -1,4 +1,4 @@
-import { offers } from "./offers";
+import { legacyOffers } from "./legacy-offers";
 
 export type BuilderCategoryId =
   | "monitor"
@@ -32,7 +32,7 @@ export type BuilderCategory = {
   defaultTarget: number;
 };
 
-const byId = (id: string) => offers.find((offer) => offer.id === id);
+const byId = (id: string) => legacyOffers.find((offer) => offer.id === id);
 const productFromOffer = (offerId: string, categoryId: BuilderCategoryId, specs: string): BuilderProduct => {
   const offer = byId(offerId);
   if (!offer) throw new Error(`Produto DEMO ausente: ${offerId}`);

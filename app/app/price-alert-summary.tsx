@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { offers } from "../data/offers";
 import { PRICE_ACTIVITY_EVENT, PRICE_ALERTS_STORAGE_KEY } from "./price-actions";
 import styles from "./offer-feed.module.css";
+
+const notebookOfferIds = new Set(offers.map((offer) => offer.id));
 
 function readAlertCount() {
   try {
     const value = JSON.parse(window.localStorage.getItem(PRICE_ALERTS_STORAGE_KEY) ?? "[]");
-    return Array.isArray(value) ? value.length : 0;
+    return Array.isArray(value) ? value.filter((alert) => notebookOfferIds.has(alert?.offerId)).length : 0;
   } catch {
     return 0;
   }
