@@ -11,7 +11,7 @@ export default function AdminPage() {
     <>
       <header className="site-header">
         <div className="site-width flex flex-wrap items-center justify-between gap-x-4">
-          <div className="brand">Explora<span>Promo</span></div>
+          <div className="brand">Note<span>Promo</span></div>
           <Link className="inline-flex min-h-12 items-center underline underline-offset-4" href="/">
             Voltar ao feed
           </Link>

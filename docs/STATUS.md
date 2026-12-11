@@ -128,3 +128,8 @@ Validação desta entrega:
 - Versão verificada no painel: `89dd5095`, status Ready. No site público, a página inicial, a navegação para Encontrar notebook, o filtro Gamer (1 resultado) e a ficha técnica foram testados.
 - Os preços e a disponibilidade continuam dependentes de nova conferência nas lojas. Não há sincronização automática do site publicado.
 - O build conectado ao Git no painel Cloudflare ainda apresenta falhas anteriores de configuração; esta publicação foi feita por upload manual. Uma próxima implantação automática requer revisar a configuração de build/deploy sem sobrescrever esta versão inadvertidamente.
+
+## Ajuste da marca visível — 11/12/2026
+
+- A logo textual dos cabeçalhos público e administrativo passa a mostrar “Note Promo”. O nome técnico do projeto, a documentação, os metadados e o endereço publicado continuam ExploraPromo.
+- Alteração local ainda não publicada no Cloudflare.

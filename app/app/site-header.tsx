@@ -12,7 +12,7 @@ export default function SiteHeader({ current }: { current?: (typeof destinations
       <div className="feed-width header-content">
         <Link className="brand" href="/">
           <span className="brand-mark" aria-hidden="true">⌁</span>
-          Explora<span>Promo</span>
+          Note<span>Promo</span>
         </Link>
         <nav className="header-nav" aria-label="Navegação principal">
           {destinations.map(({ href, label }) => (
