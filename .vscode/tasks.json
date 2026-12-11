@@ -1,0 +1,25 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "ExploraPromo: desenvolvimento local",
+			"type": "process",
+			"command": "${env:LOCALAPPDATA}/Programs/Microsoft VS Code/Code.exe",
+			"args": [
+				"${workspaceFolder}/app/node_modules/next/dist/bin/next",
+				"dev",
+				"--webpack",
+				"--hostname",
+				"127.0.0.1",
+				"--port",
+				"3000"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/app",
+				"env": { "ELECTRON_RUN_AS_NODE": "1" }
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
