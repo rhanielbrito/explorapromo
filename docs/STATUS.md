@@ -120,3 +120,11 @@ Validação desta entrega:
 
 - A vitrine inicial ganhou filtros simples por Estudos, Trabalho e Gamer, usando as finalidades já cadastradas nos notebooks. A seleção de uma opção filtra os cards; selecioná-la novamente restaura todas as ofertas.
 - Validação: lint e build passaram; no navegador, Estudos exibiu 6 ofertas, Trabalho 5, Gamer 1, e um segundo clique em Gamer restaurou as 7 ofertas.
+
+## Publicação no Cloudflare — 11/12/2026
+
+- O build estático atual foi publicado manualmente no Worker existente do ExploraPromo, sem push ou merge na `main`.
+- O export do Next.js gera payloads de navegação em subdiretórios `__next.*`; o `build` agora prepara aliases na saída estática para os caminhos solicitados pela navegação client-side no Cloudflare.
+- Versão verificada no painel: `89dd5095`, status Ready. No site público, a página inicial, a navegação para Encontrar notebook, o filtro Gamer (1 resultado) e a ficha técnica foram testados.
+- Os preços e a disponibilidade continuam dependentes de nova conferência nas lojas. Não há sincronização automática do site publicado.
+- O build conectado ao Git no painel Cloudflare ainda apresenta falhas anteriores de configuração; esta publicação foi feita por upload manual. Uma próxima implantação automática requer revisar a configuração de build/deploy sem sobrescrever esta versão inadvertidamente.
