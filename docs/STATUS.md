@@ -132,4 +132,4 @@ Validação desta entrega:
 ## Ajuste da marca visível — 11/12/2026
 
 - A logo textual dos cabeçalhos público e administrativo passa a mostrar “Note Promo”. O nome técnico do projeto, a documentação, os metadados e o endereço publicado continuam ExploraPromo.
-- Alteração local ainda não publicada no Cloudflare.
+- Alteração publicada manualmente no Cloudflare em 11/12/2026, versão `bb176233` (Ready). Conferidos no site público a logo “Note Promo”, os 7 cards da página inicial e a navegação para Encontrar notebook.
